@@ -582,6 +582,7 @@ namespace Pulumi.SpotInst.Aws
         /// Note: When this parameter is set, `AvailabilityZones` should be left unused.
         /// </summary>
         [Output("subnetIds")]
+        [Obsolete(@"This field will soon be deprecated and handled by availability_zones")]
         public Output<ImmutableArray<string>> SubnetIds { get; private set; } = null!;
 
         /// <summary>

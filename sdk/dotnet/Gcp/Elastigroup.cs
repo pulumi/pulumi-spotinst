@@ -197,6 +197,7 @@ namespace Pulumi.SpotInst.Gcp
         /// List of availability zones for the group.
         /// </summary>
         [Output("availabilityZones")]
+        [Obsolete(@"This field will soon be handled by Region in Subnets")]
         public Output<ImmutableArray<string>> AvailabilityZones { get; private set; } = null!;
 
         [Output("backendServices")]
