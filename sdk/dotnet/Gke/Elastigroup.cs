@@ -102,6 +102,7 @@ namespace Pulumi.SpotInst.Gke
         public Output<ImmutableArray<Outputs.ElastigroupBackendService>> BackendServices { get; private set; } = null!;
 
         [Output("clusterId")]
+        [Obsolete(@"Please define ClusterId under integration_gke")]
         public Output<string?> ClusterId { get; private set; } = null!;
 
         [Output("clusterZoneName")]
@@ -261,6 +262,7 @@ namespace Pulumi.SpotInst.Gke
         }
 
         [Input("clusterId")]
+        [Obsolete(@"Please define ClusterId under integration_gke")]
         public Input<string>? ClusterId { get; set; }
 
         [Input("clusterZoneName", required: true)]
@@ -442,6 +444,7 @@ namespace Pulumi.SpotInst.Gke
         }
 
         [Input("clusterId")]
+        [Obsolete(@"Please define ClusterId under integration_gke")]
         public Input<string>? ClusterId { get; set; }
 
         [Input("clusterZoneName")]

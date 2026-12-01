@@ -439,6 +439,7 @@ namespace Pulumi.SpotInst.Aws
         public Output<bool?> TerminationProtected { get; private set; } = null!;
 
         [Output("visibleToAllUsers")]
+        [Obsolete(@"This field has been removed from our API and is no longer functional.")]
         public Output<bool?> VisibleToAllUsers { get; private set; } = null!;
 
 
@@ -792,6 +793,7 @@ namespace Pulumi.SpotInst.Aws
         public Input<bool>? TerminationProtected { get; set; }
 
         [Input("visibleToAllUsers")]
+        [Obsolete(@"This field has been removed from our API and is no longer functional.")]
         public Input<bool>? VisibleToAllUsers { get; set; }
 
         public MrScalarArgs()
@@ -1110,6 +1112,7 @@ namespace Pulumi.SpotInst.Aws
         public Input<bool>? TerminationProtected { get; set; }
 
         [Input("visibleToAllUsers")]
+        [Obsolete(@"This field has been removed from our API and is no longer functional.")]
         public Input<bool>? VisibleToAllUsers { get; set; }
 
         public MrScalarState()
