@@ -1168,6 +1168,9 @@
                     "availability_zones": {
                         "maxItemsOne": false
                     },
+                    "dynamic_volume_size": {
+                        "maxItemsOne": true
+                    },
                     "filters": {
                         "maxItemsOne": true,
                         "elem": {
@@ -1356,6 +1359,9 @@
                 "fields": {
                     "availability_zones": {
                         "maxItemsOne": false
+                    },
+                    "dynamic_volume_size": {
+                        "maxItemsOne": true
                     },
                     "filters": {
                         "maxItemsOne": true,
