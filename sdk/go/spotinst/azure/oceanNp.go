@@ -127,9 +127,14 @@ import (
 //				EncryptionAtHost:   pulumi.Bool(true),
 //				OsDiskSizeGb:       pulumi.Int(30),
 //				OsDiskType:         pulumi.String("Managed"),
-//				OsType:             pulumi.String("Windows"),
-//				OsSku:              pulumi.String("Windows2022"),
-//				KubernetesVersion:  pulumi.String("1.26"),
+//				DynamicVolumeSize: &azure.OceanNpDynamicVolumeSizeArgs{
+//					BaseSize:            pulumi.Int(50),
+//					Resource:            pulumi.String("CPU"),
+//					SizePerResourceUnit: pulumi.Int(20),
+//				},
+//				OsType:            pulumi.String("Windows"),
+//				OsSku:             pulumi.String("Windows2022"),
+//				KubernetesVersion: pulumi.String("1.26"),
 //				PodSubnetIds: pulumi.StringArray{
 //					pulumi.String("/subscriptions/123456-1234-1234-1234-123456789/resourceGroups/ExampleResourceGroup/providers/Microsoft.Network/virtualNetworks/ExampleVirtualNetwork/subnets/default"),
 //				},
@@ -290,6 +295,8 @@ type OceanNp struct {
 	ControllerClusterId pulumi.StringOutput `pulumi:"controllerClusterId"`
 	// Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
 	DrainingTimeout pulumi.IntPtrOutput `pulumi:"drainingTimeout"`
+	// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+	DynamicVolumeSize OceanNpDynamicVolumeSizePtrOutput `pulumi:"dynamicVolumeSize"`
 	// Enable node public IP.
 	EnableNodePublicIp pulumi.BoolPtrOutput `pulumi:"enableNodePublicIp"`
 	// Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
@@ -413,6 +420,8 @@ type oceanNpState struct {
 	ControllerClusterId *string `pulumi:"controllerClusterId"`
 	// Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
 	DrainingTimeout *int `pulumi:"drainingTimeout"`
+	// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+	DynamicVolumeSize *OceanNpDynamicVolumeSize `pulumi:"dynamicVolumeSize"`
 	// Enable node public IP.
 	EnableNodePublicIp *bool `pulumi:"enableNodePublicIp"`
 	// Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
@@ -489,6 +498,8 @@ type OceanNpState struct {
 	ControllerClusterId pulumi.StringPtrInput
 	// Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
 	DrainingTimeout pulumi.IntPtrInput
+	// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+	DynamicVolumeSize OceanNpDynamicVolumeSizePtrInput
 	// Enable node public IP.
 	EnableNodePublicIp pulumi.BoolPtrInput
 	// Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
@@ -575,6 +586,8 @@ type oceanNpArgs struct {
 	ControllerClusterId string `pulumi:"controllerClusterId"`
 	// Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
 	DrainingTimeout *int `pulumi:"drainingTimeout"`
+	// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+	DynamicVolumeSize *OceanNpDynamicVolumeSize `pulumi:"dynamicVolumeSize"`
 	// Enable node public IP.
 	EnableNodePublicIp *bool `pulumi:"enableNodePublicIp"`
 	// Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
@@ -652,6 +665,8 @@ type OceanNpArgs struct {
 	ControllerClusterId pulumi.StringInput
 	// Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
 	DrainingTimeout pulumi.IntPtrInput
+	// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+	DynamicVolumeSize OceanNpDynamicVolumeSizePtrInput
 	// Enable node public IP.
 	EnableNodePublicIp pulumi.BoolPtrInput
 	// Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
@@ -839,6 +854,11 @@ func (o OceanNpOutput) ControllerClusterId() pulumi.StringOutput {
 // Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
 func (o OceanNpOutput) DrainingTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OceanNp) pulumi.IntPtrOutput { return v.DrainingTimeout }).(pulumi.IntPtrOutput)
+}
+
+// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+func (o OceanNpOutput) DynamicVolumeSize() OceanNpDynamicVolumeSizePtrOutput {
+	return o.ApplyT(func(v *OceanNp) OceanNpDynamicVolumeSizePtrOutput { return v.DynamicVolumeSize }).(OceanNpDynamicVolumeSizePtrOutput)
 }
 
 // Enable node public IP.

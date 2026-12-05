@@ -55,6 +55,12 @@ namespace Pulumi.SpotInst.Azure
     ///         EncryptionAtHost = true,
     ///         OsDiskSizeGb = 30,
     ///         OsDiskType = "Managed",
+    ///         DynamicVolumeSize = new SpotInst.Azure.Inputs.OceanNpVirtualNodeGroupDynamicVolumeSizeArgs
+    ///         {
+    ///             BaseSize = 50,
+    ///             Resource = "CPU",
+    ///             SizePerResourceUnit = 20,
+    ///         },
     ///         OsType = "Linux",
     ///         OsSku = "Ubuntu",
     ///         KubernetesVersion = "1.26",
@@ -243,6 +249,12 @@ namespace Pulumi.SpotInst.Azure
         /// </summary>
         [Output("drainingTimeout")]
         public Output<int?> DrainingTimeout { get; private set; } = null!;
+
+        /// <summary>
+        /// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `OsDiskType = "Managed"`; use instead of `OsDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+        /// </summary>
+        [Output("dynamicVolumeSize")]
+        public Output<Outputs.OceanNpVirtualNodeGroupDynamicVolumeSize?> DynamicVolumeSize { get; private set; } = null!;
 
         /// <summary>
         /// Enable node public IP.
@@ -481,6 +493,12 @@ namespace Pulumi.SpotInst.Azure
         /// </summary>
         [Input("drainingTimeout")]
         public Input<int>? DrainingTimeout { get; set; }
+
+        /// <summary>
+        /// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `OsDiskType = "Managed"`; use instead of `OsDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+        /// </summary>
+        [Input("dynamicVolumeSize")]
+        public Input<Inputs.OceanNpVirtualNodeGroupDynamicVolumeSizeArgs>? DynamicVolumeSize { get; set; }
 
         /// <summary>
         /// Enable node public IP.
@@ -734,6 +752,12 @@ namespace Pulumi.SpotInst.Azure
         /// </summary>
         [Input("drainingTimeout")]
         public Input<int>? DrainingTimeout { get; set; }
+
+        /// <summary>
+        /// Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `OsDiskType = "Managed"`; use instead of `OsDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+        /// </summary>
+        [Input("dynamicVolumeSize")]
+        public Input<Inputs.OceanNpVirtualNodeGroupDynamicVolumeSizeGetArgs>? DynamicVolumeSize { get; set; }
 
         /// <summary>
         /// Enable node public IP.

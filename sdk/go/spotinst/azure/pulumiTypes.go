@@ -814,6 +814,181 @@ func (o OceanNpAutoscalerResourceLimitsPtrOutput) MaxVcpu() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
+type OceanNpDynamicVolumeSize struct {
+	// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+	BaseSize int `pulumi:"baseSize"`
+	// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+	Resource string `pulumi:"resource"`
+	// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+	SizePerResourceUnit int `pulumi:"sizePerResourceUnit"`
+}
+
+// OceanNpDynamicVolumeSizeInput is an input type that accepts OceanNpDynamicVolumeSizeArgs and OceanNpDynamicVolumeSizeOutput values.
+// You can construct a concrete instance of `OceanNpDynamicVolumeSizeInput` via:
+//
+//	OceanNpDynamicVolumeSizeArgs{...}
+type OceanNpDynamicVolumeSizeInput interface {
+	pulumi.Input
+
+	ToOceanNpDynamicVolumeSizeOutput() OceanNpDynamicVolumeSizeOutput
+	ToOceanNpDynamicVolumeSizeOutputWithContext(context.Context) OceanNpDynamicVolumeSizeOutput
+}
+
+type OceanNpDynamicVolumeSizeArgs struct {
+	// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+	BaseSize pulumi.IntInput `pulumi:"baseSize"`
+	// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+	Resource pulumi.StringInput `pulumi:"resource"`
+	// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+	SizePerResourceUnit pulumi.IntInput `pulumi:"sizePerResourceUnit"`
+}
+
+func (OceanNpDynamicVolumeSizeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OceanNpDynamicVolumeSize)(nil)).Elem()
+}
+
+func (i OceanNpDynamicVolumeSizeArgs) ToOceanNpDynamicVolumeSizeOutput() OceanNpDynamicVolumeSizeOutput {
+	return i.ToOceanNpDynamicVolumeSizeOutputWithContext(context.Background())
+}
+
+func (i OceanNpDynamicVolumeSizeArgs) ToOceanNpDynamicVolumeSizeOutputWithContext(ctx context.Context) OceanNpDynamicVolumeSizeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OceanNpDynamicVolumeSizeOutput)
+}
+
+func (i OceanNpDynamicVolumeSizeArgs) ToOceanNpDynamicVolumeSizePtrOutput() OceanNpDynamicVolumeSizePtrOutput {
+	return i.ToOceanNpDynamicVolumeSizePtrOutputWithContext(context.Background())
+}
+
+func (i OceanNpDynamicVolumeSizeArgs) ToOceanNpDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpDynamicVolumeSizePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OceanNpDynamicVolumeSizeOutput).ToOceanNpDynamicVolumeSizePtrOutputWithContext(ctx)
+}
+
+// OceanNpDynamicVolumeSizePtrInput is an input type that accepts OceanNpDynamicVolumeSizeArgs, OceanNpDynamicVolumeSizePtr and OceanNpDynamicVolumeSizePtrOutput values.
+// You can construct a concrete instance of `OceanNpDynamicVolumeSizePtrInput` via:
+//
+//	        OceanNpDynamicVolumeSizeArgs{...}
+//
+//	or:
+//
+//	        nil
+type OceanNpDynamicVolumeSizePtrInput interface {
+	pulumi.Input
+
+	ToOceanNpDynamicVolumeSizePtrOutput() OceanNpDynamicVolumeSizePtrOutput
+	ToOceanNpDynamicVolumeSizePtrOutputWithContext(context.Context) OceanNpDynamicVolumeSizePtrOutput
+}
+
+type oceanNpDynamicVolumeSizePtrType OceanNpDynamicVolumeSizeArgs
+
+func OceanNpDynamicVolumeSizePtr(v *OceanNpDynamicVolumeSizeArgs) OceanNpDynamicVolumeSizePtrInput {
+	return (*oceanNpDynamicVolumeSizePtrType)(v)
+}
+
+func (*oceanNpDynamicVolumeSizePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OceanNpDynamicVolumeSize)(nil)).Elem()
+}
+
+func (i *oceanNpDynamicVolumeSizePtrType) ToOceanNpDynamicVolumeSizePtrOutput() OceanNpDynamicVolumeSizePtrOutput {
+	return i.ToOceanNpDynamicVolumeSizePtrOutputWithContext(context.Background())
+}
+
+func (i *oceanNpDynamicVolumeSizePtrType) ToOceanNpDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpDynamicVolumeSizePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OceanNpDynamicVolumeSizePtrOutput)
+}
+
+type OceanNpDynamicVolumeSizeOutput struct{ *pulumi.OutputState }
+
+func (OceanNpDynamicVolumeSizeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OceanNpDynamicVolumeSize)(nil)).Elem()
+}
+
+func (o OceanNpDynamicVolumeSizeOutput) ToOceanNpDynamicVolumeSizeOutput() OceanNpDynamicVolumeSizeOutput {
+	return o
+}
+
+func (o OceanNpDynamicVolumeSizeOutput) ToOceanNpDynamicVolumeSizeOutputWithContext(ctx context.Context) OceanNpDynamicVolumeSizeOutput {
+	return o
+}
+
+func (o OceanNpDynamicVolumeSizeOutput) ToOceanNpDynamicVolumeSizePtrOutput() OceanNpDynamicVolumeSizePtrOutput {
+	return o.ToOceanNpDynamicVolumeSizePtrOutputWithContext(context.Background())
+}
+
+func (o OceanNpDynamicVolumeSizeOutput) ToOceanNpDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpDynamicVolumeSizePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OceanNpDynamicVolumeSize) *OceanNpDynamicVolumeSize {
+		return &v
+	}).(OceanNpDynamicVolumeSizePtrOutput)
+}
+
+// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+func (o OceanNpDynamicVolumeSizeOutput) BaseSize() pulumi.IntOutput {
+	return o.ApplyT(func(v OceanNpDynamicVolumeSize) int { return v.BaseSize }).(pulumi.IntOutput)
+}
+
+// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+func (o OceanNpDynamicVolumeSizeOutput) Resource() pulumi.StringOutput {
+	return o.ApplyT(func(v OceanNpDynamicVolumeSize) string { return v.Resource }).(pulumi.StringOutput)
+}
+
+// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+func (o OceanNpDynamicVolumeSizeOutput) SizePerResourceUnit() pulumi.IntOutput {
+	return o.ApplyT(func(v OceanNpDynamicVolumeSize) int { return v.SizePerResourceUnit }).(pulumi.IntOutput)
+}
+
+type OceanNpDynamicVolumeSizePtrOutput struct{ *pulumi.OutputState }
+
+func (OceanNpDynamicVolumeSizePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OceanNpDynamicVolumeSize)(nil)).Elem()
+}
+
+func (o OceanNpDynamicVolumeSizePtrOutput) ToOceanNpDynamicVolumeSizePtrOutput() OceanNpDynamicVolumeSizePtrOutput {
+	return o
+}
+
+func (o OceanNpDynamicVolumeSizePtrOutput) ToOceanNpDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpDynamicVolumeSizePtrOutput {
+	return o
+}
+
+func (o OceanNpDynamicVolumeSizePtrOutput) Elem() OceanNpDynamicVolumeSizeOutput {
+	return o.ApplyT(func(v *OceanNpDynamicVolumeSize) OceanNpDynamicVolumeSize {
+		if v != nil {
+			return *v
+		}
+		var ret OceanNpDynamicVolumeSize
+		return ret
+	}).(OceanNpDynamicVolumeSizeOutput)
+}
+
+// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+func (o OceanNpDynamicVolumeSizePtrOutput) BaseSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OceanNpDynamicVolumeSize) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.BaseSize
+	}).(pulumi.IntPtrOutput)
+}
+
+// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+func (o OceanNpDynamicVolumeSizePtrOutput) Resource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OceanNpDynamicVolumeSize) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Resource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+func (o OceanNpDynamicVolumeSizePtrOutput) SizePerResourceUnit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OceanNpDynamicVolumeSize) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.SizePerResourceUnit
+	}).(pulumi.IntPtrOutput)
+}
+
 type OceanNpFilters struct {
 	// In case acceleratedNetworking is set to Enabled, accelerated networking applies only to the VM that enables it.
 	AcceleratedNetworking *string `pulumi:"acceleratedNetworking"`
@@ -4447,6 +4622,181 @@ func (o OceanNpUpdatePolicyRollConfigPtrOutput) VngIds() pulumi.StringArrayOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
+type OceanNpVirtualNodeGroupDynamicVolumeSize struct {
+	// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+	BaseSize int `pulumi:"baseSize"`
+	// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+	Resource string `pulumi:"resource"`
+	// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+	SizePerResourceUnit int `pulumi:"sizePerResourceUnit"`
+}
+
+// OceanNpVirtualNodeGroupDynamicVolumeSizeInput is an input type that accepts OceanNpVirtualNodeGroupDynamicVolumeSizeArgs and OceanNpVirtualNodeGroupDynamicVolumeSizeOutput values.
+// You can construct a concrete instance of `OceanNpVirtualNodeGroupDynamicVolumeSizeInput` via:
+//
+//	OceanNpVirtualNodeGroupDynamicVolumeSizeArgs{...}
+type OceanNpVirtualNodeGroupDynamicVolumeSizeInput interface {
+	pulumi.Input
+
+	ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutput() OceanNpVirtualNodeGroupDynamicVolumeSizeOutput
+	ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutputWithContext(context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizeOutput
+}
+
+type OceanNpVirtualNodeGroupDynamicVolumeSizeArgs struct {
+	// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+	BaseSize pulumi.IntInput `pulumi:"baseSize"`
+	// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+	Resource pulumi.StringInput `pulumi:"resource"`
+	// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+	SizePerResourceUnit pulumi.IntInput `pulumi:"sizePerResourceUnit"`
+}
+
+func (OceanNpVirtualNodeGroupDynamicVolumeSizeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OceanNpVirtualNodeGroupDynamicVolumeSize)(nil)).Elem()
+}
+
+func (i OceanNpVirtualNodeGroupDynamicVolumeSizeArgs) ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutput() OceanNpVirtualNodeGroupDynamicVolumeSizeOutput {
+	return i.ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutputWithContext(context.Background())
+}
+
+func (i OceanNpVirtualNodeGroupDynamicVolumeSizeArgs) ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutputWithContext(ctx context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OceanNpVirtualNodeGroupDynamicVolumeSizeOutput)
+}
+
+func (i OceanNpVirtualNodeGroupDynamicVolumeSizeArgs) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput() OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return i.ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(context.Background())
+}
+
+func (i OceanNpVirtualNodeGroupDynamicVolumeSizeArgs) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OceanNpVirtualNodeGroupDynamicVolumeSizeOutput).ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(ctx)
+}
+
+// OceanNpVirtualNodeGroupDynamicVolumeSizePtrInput is an input type that accepts OceanNpVirtualNodeGroupDynamicVolumeSizeArgs, OceanNpVirtualNodeGroupDynamicVolumeSizePtr and OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput values.
+// You can construct a concrete instance of `OceanNpVirtualNodeGroupDynamicVolumeSizePtrInput` via:
+//
+//	        OceanNpVirtualNodeGroupDynamicVolumeSizeArgs{...}
+//
+//	or:
+//
+//	        nil
+type OceanNpVirtualNodeGroupDynamicVolumeSizePtrInput interface {
+	pulumi.Input
+
+	ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput() OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput
+	ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput
+}
+
+type oceanNpVirtualNodeGroupDynamicVolumeSizePtrType OceanNpVirtualNodeGroupDynamicVolumeSizeArgs
+
+func OceanNpVirtualNodeGroupDynamicVolumeSizePtr(v *OceanNpVirtualNodeGroupDynamicVolumeSizeArgs) OceanNpVirtualNodeGroupDynamicVolumeSizePtrInput {
+	return (*oceanNpVirtualNodeGroupDynamicVolumeSizePtrType)(v)
+}
+
+func (*oceanNpVirtualNodeGroupDynamicVolumeSizePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OceanNpVirtualNodeGroupDynamicVolumeSize)(nil)).Elem()
+}
+
+func (i *oceanNpVirtualNodeGroupDynamicVolumeSizePtrType) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput() OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return i.ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(context.Background())
+}
+
+func (i *oceanNpVirtualNodeGroupDynamicVolumeSizePtrType) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput)
+}
+
+type OceanNpVirtualNodeGroupDynamicVolumeSizeOutput struct{ *pulumi.OutputState }
+
+func (OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OceanNpVirtualNodeGroupDynamicVolumeSize)(nil)).Elem()
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutput() OceanNpVirtualNodeGroupDynamicVolumeSizeOutput {
+	return o
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) ToOceanNpVirtualNodeGroupDynamicVolumeSizeOutputWithContext(ctx context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizeOutput {
+	return o
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput() OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return o.ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(context.Background())
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OceanNpVirtualNodeGroupDynamicVolumeSize) *OceanNpVirtualNodeGroupDynamicVolumeSize {
+		return &v
+	}).(OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput)
+}
+
+// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) BaseSize() pulumi.IntOutput {
+	return o.ApplyT(func(v OceanNpVirtualNodeGroupDynamicVolumeSize) int { return v.BaseSize }).(pulumi.IntOutput)
+}
+
+// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) Resource() pulumi.StringOutput {
+	return o.ApplyT(func(v OceanNpVirtualNodeGroupDynamicVolumeSize) string { return v.Resource }).(pulumi.StringOutput)
+}
+
+// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizeOutput) SizePerResourceUnit() pulumi.IntOutput {
+	return o.ApplyT(func(v OceanNpVirtualNodeGroupDynamicVolumeSize) int { return v.SizePerResourceUnit }).(pulumi.IntOutput)
+}
+
+type OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput struct{ *pulumi.OutputState }
+
+func (OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OceanNpVirtualNodeGroupDynamicVolumeSize)(nil)).Elem()
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput() OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return o
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) ToOceanNpVirtualNodeGroupDynamicVolumeSizePtrOutputWithContext(ctx context.Context) OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput {
+	return o
+}
+
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) Elem() OceanNpVirtualNodeGroupDynamicVolumeSizeOutput {
+	return o.ApplyT(func(v *OceanNpVirtualNodeGroupDynamicVolumeSize) OceanNpVirtualNodeGroupDynamicVolumeSize {
+		if v != nil {
+			return *v
+		}
+		var ret OceanNpVirtualNodeGroupDynamicVolumeSize
+		return ret
+	}).(OceanNpVirtualNodeGroupDynamicVolumeSizeOutput)
+}
+
+// Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) BaseSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OceanNpVirtualNodeGroupDynamicVolumeSize) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.BaseSize
+	}).(pulumi.IntPtrOutput)
+}
+
+// The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) Resource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OceanNpVirtualNodeGroupDynamicVolumeSize) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Resource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+func (o OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput) SizePerResourceUnit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *OceanNpVirtualNodeGroupDynamicVolumeSize) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.SizePerResourceUnit
+	}).(pulumi.IntPtrOutput)
+}
+
 type OceanNpVirtualNodeGroupFilters struct {
 	// In case acceleratedNetworking is set to Enabled, accelerated networking applies only to the VM that enables it.
 	AcceleratedNetworking *string `pulumi:"acceleratedNetworking"`
@@ -6786,6 +7136,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpAutoscalerAutoscaleHeadroomAutomaticPtrInput)(nil)).Elem(), OceanNpAutoscalerAutoscaleHeadroomAutomaticArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpAutoscalerResourceLimitsInput)(nil)).Elem(), OceanNpAutoscalerResourceLimitsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpAutoscalerResourceLimitsPtrInput)(nil)).Elem(), OceanNpAutoscalerResourceLimitsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpDynamicVolumeSizeInput)(nil)).Elem(), OceanNpDynamicVolumeSizeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpDynamicVolumeSizePtrInput)(nil)).Elem(), OceanNpDynamicVolumeSizeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpFiltersInput)(nil)).Elem(), OceanNpFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpFiltersPtrInput)(nil)).Elem(), OceanNpFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpHeadroomInput)(nil)).Elem(), OceanNpHeadroomArgs{})
@@ -6830,6 +7182,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpUpdatePolicyPtrInput)(nil)).Elem(), OceanNpUpdatePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpUpdatePolicyRollConfigInput)(nil)).Elem(), OceanNpUpdatePolicyRollConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpUpdatePolicyRollConfigPtrInput)(nil)).Elem(), OceanNpUpdatePolicyRollConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpVirtualNodeGroupDynamicVolumeSizeInput)(nil)).Elem(), OceanNpVirtualNodeGroupDynamicVolumeSizeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpVirtualNodeGroupDynamicVolumeSizePtrInput)(nil)).Elem(), OceanNpVirtualNodeGroupDynamicVolumeSizeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpVirtualNodeGroupFiltersInput)(nil)).Elem(), OceanNpVirtualNodeGroupFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpVirtualNodeGroupFiltersPtrInput)(nil)).Elem(), OceanNpVirtualNodeGroupFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OceanNpVirtualNodeGroupHeadroomInput)(nil)).Elem(), OceanNpVirtualNodeGroupHeadroomArgs{})
@@ -6868,6 +7222,8 @@ func init() {
 	pulumi.RegisterOutputType(OceanNpAutoscalerAutoscaleHeadroomAutomaticPtrOutput{})
 	pulumi.RegisterOutputType(OceanNpAutoscalerResourceLimitsOutput{})
 	pulumi.RegisterOutputType(OceanNpAutoscalerResourceLimitsPtrOutput{})
+	pulumi.RegisterOutputType(OceanNpDynamicVolumeSizeOutput{})
+	pulumi.RegisterOutputType(OceanNpDynamicVolumeSizePtrOutput{})
 	pulumi.RegisterOutputType(OceanNpFiltersOutput{})
 	pulumi.RegisterOutputType(OceanNpFiltersPtrOutput{})
 	pulumi.RegisterOutputType(OceanNpHeadroomOutput{})
@@ -6912,6 +7268,8 @@ func init() {
 	pulumi.RegisterOutputType(OceanNpUpdatePolicyPtrOutput{})
 	pulumi.RegisterOutputType(OceanNpUpdatePolicyRollConfigOutput{})
 	pulumi.RegisterOutputType(OceanNpUpdatePolicyRollConfigPtrOutput{})
+	pulumi.RegisterOutputType(OceanNpVirtualNodeGroupDynamicVolumeSizeOutput{})
+	pulumi.RegisterOutputType(OceanNpVirtualNodeGroupDynamicVolumeSizePtrOutput{})
 	pulumi.RegisterOutputType(OceanNpVirtualNodeGroupFiltersOutput{})
 	pulumi.RegisterOutputType(OceanNpVirtualNodeGroupFiltersPtrOutput{})
 	pulumi.RegisterOutputType(OceanNpVirtualNodeGroupHeadroomOutput{})

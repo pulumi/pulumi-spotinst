@@ -25,6 +25,8 @@ __all__ = [
     'OceanNpAutoscalerAutoscaleHeadroomAutomaticArgsDict',
     'OceanNpAutoscalerResourceLimitsArgs',
     'OceanNpAutoscalerResourceLimitsArgsDict',
+    'OceanNpDynamicVolumeSizeArgs',
+    'OceanNpDynamicVolumeSizeArgsDict',
     'OceanNpFiltersArgs',
     'OceanNpFiltersArgsDict',
     'OceanNpHeadroomArgs',
@@ -69,6 +71,8 @@ __all__ = [
     'OceanNpUpdatePolicyArgsDict',
     'OceanNpUpdatePolicyRollConfigArgs',
     'OceanNpUpdatePolicyRollConfigArgsDict',
+    'OceanNpVirtualNodeGroupDynamicVolumeSizeArgs',
+    'OceanNpVirtualNodeGroupDynamicVolumeSizeArgsDict',
     'OceanNpVirtualNodeGroupFiltersArgs',
     'OceanNpVirtualNodeGroupFiltersArgsDict',
     'OceanNpVirtualNodeGroupHeadroomArgs',
@@ -362,6 +366,72 @@ class OceanNpAutoscalerResourceLimitsArgs:
     @max_vcpu.setter
     def max_vcpu(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_vcpu", value)
+
+
+class OceanNpDynamicVolumeSizeArgsDict(TypedDict):
+    base_size: pulumi.Input[_builtins.int]
+    """
+    Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+    """
+    resource: pulumi.Input[_builtins.str]
+    """
+    The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+    """
+    size_per_resource_unit: pulumi.Input[_builtins.int]
+    """
+    Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+    """
+
+@pulumi.input_type
+class OceanNpDynamicVolumeSizeArgs:
+    def __init__(__self__, *,
+                 base_size: pulumi.Input[_builtins.int],
+                 resource: pulumi.Input[_builtins.str],
+                 size_per_resource_unit: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] base_size: Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+        :param pulumi.Input[_builtins.str] resource: The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+        :param pulumi.Input[_builtins.int] size_per_resource_unit: Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+        """
+        pulumi.set(__self__, "base_size", base_size)
+        pulumi.set(__self__, "resource", resource)
+        pulumi.set(__self__, "size_per_resource_unit", size_per_resource_unit)
+
+    @_builtins.property
+    @pulumi.getter(name="baseSize")
+    def base_size(self) -> pulumi.Input[_builtins.int]:
+        """
+        Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+        """
+        return pulumi.get(self, "base_size")
+
+    @base_size.setter
+    def base_size(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "base_size", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+        """
+        return pulumi.get(self, "resource")
+
+    @resource.setter
+    def resource(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sizePerResourceUnit")
+    def size_per_resource_unit(self) -> pulumi.Input[_builtins.int]:
+        """
+        Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+        """
+        return pulumi.get(self, "size_per_resource_unit")
+
+    @size_per_resource_unit.setter
+    def size_per_resource_unit(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "size_per_resource_unit", value)
 
 
 class OceanNpFiltersArgsDict(TypedDict):
@@ -2233,6 +2303,72 @@ class OceanNpUpdatePolicyRollConfigArgs:
     @vng_ids.setter
     def vng_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "vng_ids", value)
+
+
+class OceanNpVirtualNodeGroupDynamicVolumeSizeArgsDict(TypedDict):
+    base_size: pulumi.Input[_builtins.int]
+    """
+    Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+    """
+    resource: pulumi.Input[_builtins.str]
+    """
+    The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+    """
+    size_per_resource_unit: pulumi.Input[_builtins.int]
+    """
+    Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+    """
+
+@pulumi.input_type
+class OceanNpVirtualNodeGroupDynamicVolumeSizeArgs:
+    def __init__(__self__, *,
+                 base_size: pulumi.Input[_builtins.int],
+                 resource: pulumi.Input[_builtins.str],
+                 size_per_resource_unit: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] base_size: Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+        :param pulumi.Input[_builtins.str] resource: The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+        :param pulumi.Input[_builtins.int] size_per_resource_unit: Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+        """
+        pulumi.set(__self__, "base_size", base_size)
+        pulumi.set(__self__, "resource", resource)
+        pulumi.set(__self__, "size_per_resource_unit", size_per_resource_unit)
+
+    @_builtins.property
+    @pulumi.getter(name="baseSize")
+    def base_size(self) -> pulumi.Input[_builtins.int]:
+        """
+        Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+        """
+        return pulumi.get(self, "base_size")
+
+    @base_size.setter
+    def base_size(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "base_size", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> pulumi.Input[_builtins.str]:
+        """
+        The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+        """
+        return pulumi.get(self, "resource")
+
+    @resource.setter
+    def resource(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sizePerResourceUnit")
+    def size_per_resource_unit(self) -> pulumi.Input[_builtins.int]:
+        """
+        Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+        """
+        return pulumi.get(self, "size_per_resource_unit")
+
+    @size_per_resource_unit.setter
+    def size_per_resource_unit(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "size_per_resource_unit", value)
 
 
 class OceanNpVirtualNodeGroupFiltersArgsDict(TypedDict):
