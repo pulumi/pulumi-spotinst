@@ -3617,6 +3617,21 @@ export namespace azure {
         maxVcpu?: pulumi.Input<number | undefined>;
     }
 
+    export interface OceanNpDynamicVolumeSize {
+        /**
+         * Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+         */
+        baseSize: pulumi.Input<number>;
+        /**
+         * The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+         */
+        resource: pulumi.Input<string>;
+        /**
+         * Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+         */
+        sizePerResourceUnit: pulumi.Input<number>;
+    }
+
     export interface OceanNpFilters {
         /**
          * In case acceleratedNetworking is set to Enabled, accelerated networking applies only to the VM that enables it.
@@ -3998,6 +4013,21 @@ export namespace azure {
          * List of virtual node group identifiers to be rolled. Each identifier is a string. vngIds can be null, and cannot be used together with nodeNames and nodePoolNames.
          */
         vngIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface OceanNpVirtualNodeGroupDynamicVolumeSize {
+        /**
+         * Initial OS disk size in GB. Must meet the minimum for the selected OS type: `32` GB for Linux or `128` GB for Windows. Must be `>= 1`.
+         */
+        baseSize: pulumi.Input<number>;
+        /**
+         * The resource used to calculate additional OS disk size. Allowed `"CPU"`.
+         */
+        resource: pulumi.Input<string>;
+        /**
+         * Additional OS disk size in GB per vCPU. For example, with baseSize=50 and sizePerResourceUnit=20, a 2-vCPU VM gets a 90 GB OS disk. Must be `>= 1`.
+         */
+        sizePerResourceUnit: pulumi.Input<number>;
     }
 
     export interface OceanNpVirtualNodeGroupFilters {

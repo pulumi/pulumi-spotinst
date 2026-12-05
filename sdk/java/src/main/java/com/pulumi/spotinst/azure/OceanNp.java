@@ -11,6 +11,7 @@ import com.pulumi.spotinst.Utilities;
 import com.pulumi.spotinst.azure.OceanNpArgs;
 import com.pulumi.spotinst.azure.inputs.OceanNpState;
 import com.pulumi.spotinst.azure.outputs.OceanNpAutoscaler;
+import com.pulumi.spotinst.azure.outputs.OceanNpDynamicVolumeSize;
 import com.pulumi.spotinst.azure.outputs.OceanNpFilters;
 import com.pulumi.spotinst.azure.outputs.OceanNpHeadroom;
 import com.pulumi.spotinst.azure.outputs.OceanNpHealth;
@@ -95,6 +96,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.spotinst.azure.inputs.OceanNpLoggingExportArgs;
  * import com.pulumi.spotinst.azure.inputs.OceanNpLoggingExportAzureBlobArgs;
  * import com.pulumi.spotinst.azure.inputs.OceanNpHeadroomArgs;
+ * import com.pulumi.spotinst.azure.inputs.OceanNpDynamicVolumeSizeArgs;
  * import com.pulumi.spotinst.azure.inputs.OceanNpLinuxOsConfigArgs;
  * import com.pulumi.spotinst.azure.inputs.OceanNpLinuxOsConfigSysctlArgs;
  * import com.pulumi.spotinst.azure.inputs.OceanNpLocalDnsProfileArgs;
@@ -175,6 +177,11 @@ import javax.annotation.Nullable;
  *             .encryptionAtHost(true)
  *             .osDiskSizeGb(30)
  *             .osDiskType("Managed")
+ *             .dynamicVolumeSize(OceanNpDynamicVolumeSizeArgs.builder()
+ *                 .baseSize(50)
+ *                 .resource("CPU")
+ *                 .sizePerResourceUnit(20)
+ *                 .build())
  *             .osType("Windows")
  *             .osSku("Windows2022")
  *             .kubernetesVersion("1.26")
@@ -395,6 +402,20 @@ public class OceanNp extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Integer>> drainingTimeout() {
         return Codegen.optional(this.drainingTimeout);
+    }
+    /**
+     * Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = &#34;Managed&#34;`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     * 
+     */
+    @Export(name="dynamicVolumeSize", refs={OceanNpDynamicVolumeSize.class}, tree="[0]")
+    private Output</* @Nullable */ OceanNpDynamicVolumeSize> dynamicVolumeSize;
+
+    /**
+     * @return Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = &#34;Managed&#34;`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     * 
+     */
+    public Output<Optional<OceanNpDynamicVolumeSize>> dynamicVolumeSize() {
+        return Codegen.optional(this.dynamicVolumeSize);
     }
     /**
      * Enable node public IP.

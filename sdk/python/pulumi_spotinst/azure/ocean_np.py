@@ -30,6 +30,7 @@ class OceanNpArgs:
                  auto_headroom_percentage: pulumi.Input[Optional[_builtins.int]] = None,
                  autoscaler: pulumi.Input[Optional['OceanNpAutoscalerArgs']] = None,
                  draining_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 dynamic_volume_size: pulumi.Input[Optional['OceanNpDynamicVolumeSizeArgs']] = None,
                  enable_node_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host: pulumi.Input[Optional[_builtins.bool]] = None,
                  fallback_to_ondemand: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -70,6 +71,7 @@ class OceanNpArgs:
         :param pulumi.Input[_builtins.int] auto_headroom_percentage: Optionally set a number between `[0 .. 200]` to control the percentage of VNG resources dedicated to automatic headroom.
         :param pulumi.Input['OceanNpAutoscalerArgs'] autoscaler: The Ocean Kubernetes Autoscaler object.
         :param pulumi.Input[_builtins.int] draining_timeout: Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
+        :param pulumi.Input['OceanNpDynamicVolumeSizeArgs'] dynamic_volume_size: Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
         :param pulumi.Input[_builtins.bool] enable_node_public_ip: Enable node public IP.
         :param pulumi.Input[_builtins.bool] encryption_at_host: Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
         :param pulumi.Input[_builtins.bool] fallback_to_ondemand: If no spot VM markets are available, enable Ocean to launch regular (pay-as-you-go) nodes instead.
@@ -110,6 +112,8 @@ class OceanNpArgs:
             pulumi.set(__self__, "autoscaler", autoscaler)
         if draining_timeout is not None:
             pulumi.set(__self__, "draining_timeout", draining_timeout)
+        if dynamic_volume_size is not None:
+            pulumi.set(__self__, "dynamic_volume_size", dynamic_volume_size)
         if enable_node_public_ip is not None:
             pulumi.set(__self__, "enable_node_public_ip", enable_node_public_ip)
         if encryption_at_host is not None:
@@ -268,6 +272,18 @@ class OceanNpArgs:
     @draining_timeout.setter
     def draining_timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "draining_timeout", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVolumeSize")
+    def dynamic_volume_size(self) -> pulumi.Input[Optional['OceanNpDynamicVolumeSizeArgs']]:
+        """
+        Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
+        """
+        return pulumi.get(self, "dynamic_volume_size")
+
+    @dynamic_volume_size.setter
+    def dynamic_volume_size(self, value: pulumi.Input[Optional['OceanNpDynamicVolumeSizeArgs']]):
+        pulumi.set(self, "dynamic_volume_size", value)
 
     @_builtins.property
     @pulumi.getter(name="enableNodePublicIp")
@@ -633,6 +649,7 @@ class _OceanNpState:
                  availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  controller_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  draining_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 dynamic_volume_size: pulumi.Input[Optional['OceanNpDynamicVolumeSizeArgs']] = None,
                  enable_node_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host: pulumi.Input[Optional[_builtins.bool]] = None,
                  fallback_to_ondemand: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -673,6 +690,7 @@ class _OceanNpState:
                In case zone 0 is selected together with other availability zones, nodes of zone 0 will be scaled only for workloads that demand it.
         :param pulumi.Input[_builtins.str] controller_cluster_id: Enter a unique Ocean cluster identifier. Cannot be updated. This needs to match with string that was used to install the controller in the cluster, typically clusterName + 8 digit string.
         :param pulumi.Input[_builtins.int] draining_timeout: Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
+        :param pulumi.Input['OceanNpDynamicVolumeSizeArgs'] dynamic_volume_size: Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
         :param pulumi.Input[_builtins.bool] enable_node_public_ip: Enable node public IP.
         :param pulumi.Input[_builtins.bool] encryption_at_host: Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
         :param pulumi.Input[_builtins.bool] fallback_to_ondemand: If no spot VM markets are available, enable Ocean to launch regular (pay-as-you-go) nodes instead.
@@ -719,6 +737,8 @@ class _OceanNpState:
             pulumi.set(__self__, "controller_cluster_id", controller_cluster_id)
         if draining_timeout is not None:
             pulumi.set(__self__, "draining_timeout", draining_timeout)
+        if dynamic_volume_size is not None:
+            pulumi.set(__self__, "dynamic_volume_size", dynamic_volume_size)
         if enable_node_public_ip is not None:
             pulumi.set(__self__, "enable_node_public_ip", enable_node_public_ip)
         if encryption_at_host is not None:
@@ -877,6 +897,18 @@ class _OceanNpState:
     @draining_timeout.setter
     def draining_timeout(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "draining_timeout", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVolumeSize")
+    def dynamic_volume_size(self) -> pulumi.Input[Optional['OceanNpDynamicVolumeSizeArgs']]:
+        """
+        Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
+        """
+        return pulumi.get(self, "dynamic_volume_size")
+
+    @dynamic_volume_size.setter
+    def dynamic_volume_size(self, value: pulumi.Input[Optional['OceanNpDynamicVolumeSizeArgs']]):
+        pulumi.set(self, "dynamic_volume_size", value)
 
     @_builtins.property
     @pulumi.getter(name="enableNodePublicIp")
@@ -1245,6 +1277,7 @@ class OceanNp(pulumi.CustomResource):
                  availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  controller_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  draining_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 dynamic_volume_size: pulumi.Input[Optional[Union['OceanNpDynamicVolumeSizeArgs', 'OceanNpDynamicVolumeSizeArgsDict', 'outputs.OceanNpDynamicVolumeSize']]] = None,
                  enable_node_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host: pulumi.Input[Optional[_builtins.bool]] = None,
                  fallback_to_ondemand: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1364,6 +1397,11 @@ class OceanNp(pulumi.CustomResource):
             encryption_at_host=True,
             os_disk_size_gb=30,
             os_disk_type="Managed",
+            dynamic_volume_size={
+                "base_size": 50,
+                "resource": "CPU",
+                "size_per_resource_unit": 20,
+            },
             os_type="Windows",
             os_sku="Windows2022",
             kubernetes_version="1.26",
@@ -1497,6 +1535,7 @@ class OceanNp(pulumi.CustomResource):
                In case zone 0 is selected together with other availability zones, nodes of zone 0 will be scaled only for workloads that demand it.
         :param pulumi.Input[_builtins.str] controller_cluster_id: Enter a unique Ocean cluster identifier. Cannot be updated. This needs to match with string that was used to install the controller in the cluster, typically clusterName + 8 digit string.
         :param pulumi.Input[_builtins.int] draining_timeout: Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
+        :param pulumi.Input[Union['OceanNpDynamicVolumeSizeArgs', 'OceanNpDynamicVolumeSizeArgsDict', 'outputs.OceanNpDynamicVolumeSize']] dynamic_volume_size: Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
         :param pulumi.Input[_builtins.bool] enable_node_public_ip: Enable node public IP.
         :param pulumi.Input[_builtins.bool] encryption_at_host: Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
         :param pulumi.Input[_builtins.bool] fallback_to_ondemand: If no spot VM markets are available, enable Ocean to launch regular (pay-as-you-go) nodes instead.
@@ -1619,6 +1658,11 @@ class OceanNp(pulumi.CustomResource):
             encryption_at_host=True,
             os_disk_size_gb=30,
             os_disk_type="Managed",
+            dynamic_volume_size={
+                "base_size": 50,
+                "resource": "CPU",
+                "size_per_resource_unit": 20,
+            },
             os_type="Windows",
             os_sku="Windows2022",
             kubernetes_version="1.26",
@@ -1767,6 +1811,7 @@ class OceanNp(pulumi.CustomResource):
                  availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  controller_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  draining_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+                 dynamic_volume_size: pulumi.Input[Optional[Union['OceanNpDynamicVolumeSizeArgs', 'OceanNpDynamicVolumeSizeArgsDict', 'outputs.OceanNpDynamicVolumeSize']]] = None,
                  enable_node_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  encryption_at_host: pulumi.Input[Optional[_builtins.bool]] = None,
                  fallback_to_ondemand: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1827,6 +1872,7 @@ class OceanNp(pulumi.CustomResource):
                 raise TypeError("Missing required property 'controller_cluster_id'")
             __props__.__dict__["controller_cluster_id"] = controller_cluster_id
             __props__.__dict__["draining_timeout"] = draining_timeout
+            __props__.__dict__["dynamic_volume_size"] = dynamic_volume_size
             __props__.__dict__["enable_node_public_ip"] = enable_node_public_ip
             __props__.__dict__["encryption_at_host"] = encryption_at_host
             __props__.__dict__["fallback_to_ondemand"] = fallback_to_ondemand
@@ -1876,6 +1922,7 @@ class OceanNp(pulumi.CustomResource):
             availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             controller_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             draining_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+            dynamic_volume_size: pulumi.Input[Optional[Union['OceanNpDynamicVolumeSizeArgs', 'OceanNpDynamicVolumeSizeArgsDict', 'outputs.OceanNpDynamicVolumeSize']]] = None,
             enable_node_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
             encryption_at_host: pulumi.Input[Optional[_builtins.bool]] = None,
             fallback_to_ondemand: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1920,6 +1967,7 @@ class OceanNp(pulumi.CustomResource):
                In case zone 0 is selected together with other availability zones, nodes of zone 0 will be scaled only for workloads that demand it.
         :param pulumi.Input[_builtins.str] controller_cluster_id: Enter a unique Ocean cluster identifier. Cannot be updated. This needs to match with string that was used to install the controller in the cluster, typically clusterName + 8 digit string.
         :param pulumi.Input[_builtins.int] draining_timeout: Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
+        :param pulumi.Input[Union['OceanNpDynamicVolumeSizeArgs', 'OceanNpDynamicVolumeSizeArgsDict', 'outputs.OceanNpDynamicVolumeSize']] dynamic_volume_size: Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
         :param pulumi.Input[_builtins.bool] enable_node_public_ip: Enable node public IP.
         :param pulumi.Input[_builtins.bool] encryption_at_host: Whether to enable host-based encryption for nodes. When set to `true`, use `vmSizes.preferredVmSizes` to provide compatible VM sizes. **Important:** This setting is immutable at the Azure infrastructure level once nodes are launched. Changing this value requires a roll operation for new nodes to reflect the updated configuration.
         :param pulumi.Input[_builtins.bool] fallback_to_ondemand: If no spot VM markets are available, enable Ocean to launch regular (pay-as-you-go) nodes instead.
@@ -1961,6 +2009,7 @@ class OceanNp(pulumi.CustomResource):
         __props__.__dict__["availability_zones"] = availability_zones
         __props__.__dict__["controller_cluster_id"] = controller_cluster_id
         __props__.__dict__["draining_timeout"] = draining_timeout
+        __props__.__dict__["dynamic_volume_size"] = dynamic_volume_size
         __props__.__dict__["enable_node_public_ip"] = enable_node_public_ip
         __props__.__dict__["encryption_at_host"] = encryption_at_host
         __props__.__dict__["fallback_to_ondemand"] = fallback_to_ondemand
@@ -2005,6 +2054,7 @@ class OceanNp(pulumi.CustomResource):
             availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             controller_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             draining_timeout: pulumi.Input[Optional[_builtins.int]] = None,
+            dynamic_volume_size: pulumi.Input[Optional[Union['OceanNpDynamicVolumeSizeArgs', 'OceanNpDynamicVolumeSizeArgsDict', 'outputs.OceanNpDynamicVolumeSize']]] = None,
             enable_node_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
             encryption_at_host: pulumi.Input[Optional[_builtins.bool]] = None,
             fallback_to_ondemand: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -2045,6 +2095,7 @@ class OceanNp(pulumi.CustomResource):
         __props__["availabilityZones"] = availability_zones
         __props__["controllerClusterId"] = controller_cluster_id
         __props__["drainingTimeout"] = draining_timeout
+        __props__["dynamicVolumeSize"] = dynamic_volume_size
         __props__["enableNodePublicIp"] = enable_node_public_ip
         __props__["encryptionAtHost"] = encryption_at_host
         __props__["fallbackToOndemand"] = fallback_to_ondemand
@@ -2138,6 +2189,14 @@ class OceanNp(pulumi.CustomResource):
         Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
         """
         return pulumi.get(self, "draining_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="dynamicVolumeSize")
+    def dynamic_volume_size(self) -> pulumi.Output[Optional['outputs.OceanNpDynamicVolumeSize']]:
+        """
+        Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `os_disk_type = "Managed"`; use instead of `os_disk_size_gb`. The resolved OS disk size cannot exceed 2048 GB.
+        """
+        return pulumi.get(self, "dynamic_volume_size")
 
     @_builtins.property
     @pulumi.getter(name="enableNodePublicIp")

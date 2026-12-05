@@ -95,6 +95,11 @@ import * as utilities from "../utilities";
  *     encryptionAtHost: true,
  *     osDiskSizeGb: 30,
  *     osDiskType: "Managed",
+ *     dynamicVolumeSize: {
+ *         baseSize: 50,
+ *         resource: "CPU",
+ *         sizePerResourceUnit: 20,
+ *     },
  *     osType: "Windows",
  *     osSku: "Windows2022",
  *     kubernetesVersion: "1.26",
@@ -285,6 +290,10 @@ export class OceanNp extends pulumi.CustomResource {
      */
     declare public readonly drainingTimeout: pulumi.Output<number | undefined>;
     /**
+     * Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     */
+    declare public readonly dynamicVolumeSize: pulumi.Output<outputs.azure.OceanNpDynamicVolumeSize | undefined>;
+    /**
      * Enable node public IP.
      */
     declare public readonly enableNodePublicIp: pulumi.Output<boolean | undefined>;
@@ -418,6 +427,7 @@ export class OceanNp extends pulumi.CustomResource {
             resourceInputs["availabilityZones"] = state?.availabilityZones;
             resourceInputs["controllerClusterId"] = state?.controllerClusterId;
             resourceInputs["drainingTimeout"] = state?.drainingTimeout;
+            resourceInputs["dynamicVolumeSize"] = state?.dynamicVolumeSize;
             resourceInputs["enableNodePublicIp"] = state?.enableNodePublicIp;
             resourceInputs["encryptionAtHost"] = state?.encryptionAtHost;
             resourceInputs["fallbackToOndemand"] = state?.fallbackToOndemand;
@@ -477,6 +487,7 @@ export class OceanNp extends pulumi.CustomResource {
             resourceInputs["availabilityZones"] = args?.availabilityZones;
             resourceInputs["controllerClusterId"] = args?.controllerClusterId;
             resourceInputs["drainingTimeout"] = args?.drainingTimeout;
+            resourceInputs["dynamicVolumeSize"] = args?.dynamicVolumeSize;
             resourceInputs["enableNodePublicIp"] = args?.enableNodePublicIp;
             resourceInputs["encryptionAtHost"] = args?.encryptionAtHost;
             resourceInputs["fallbackToOndemand"] = args?.fallbackToOndemand;
@@ -543,6 +554,10 @@ export interface OceanNpState {
      * Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
      */
     drainingTimeout?: pulumi.Input<number | undefined>;
+    /**
+     * Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     */
+    dynamicVolumeSize?: pulumi.Input<inputs.azure.OceanNpDynamicVolumeSize | undefined>;
     /**
      * Enable node public IP.
      */
@@ -686,6 +701,10 @@ export interface OceanNpArgs {
      * Time in seconds to allow the node to drain before it is terminated. The parameter value will be in range `[300-3600]`.
      */
     drainingTimeout?: pulumi.Input<number | undefined>;
+    /**
+     * Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = "Managed"`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     */
+    dynamicVolumeSize?: pulumi.Input<inputs.azure.OceanNpDynamicVolumeSize | undefined>;
     /**
      * Enable node public IP.
      */

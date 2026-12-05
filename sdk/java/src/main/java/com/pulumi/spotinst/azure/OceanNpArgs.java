@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.spotinst.azure.inputs.OceanNpAutoscalerArgs;
+import com.pulumi.spotinst.azure.inputs.OceanNpDynamicVolumeSizeArgs;
 import com.pulumi.spotinst.azure.inputs.OceanNpFiltersArgs;
 import com.pulumi.spotinst.azure.inputs.OceanNpHeadroomArgs;
 import com.pulumi.spotinst.azure.inputs.OceanNpHealthArgs;
@@ -136,6 +137,21 @@ public final class OceanNpArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<Integer>> drainingTimeout() {
         return Optional.ofNullable(this.drainingTimeout);
+    }
+
+    /**
+     * Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = &#34;Managed&#34;`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     * 
+     */
+    @Import(name="dynamicVolumeSize")
+    private @Nullable Output<OceanNpDynamicVolumeSizeArgs> dynamicVolumeSize;
+
+    /**
+     * @return Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = &#34;Managed&#34;`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+     * 
+     */
+    public Optional<Output<OceanNpDynamicVolumeSizeArgs>> dynamicVolumeSize() {
+        return Optional.ofNullable(this.dynamicVolumeSize);
     }
 
     /**
@@ -576,6 +592,7 @@ public final class OceanNpArgs extends com.pulumi.resources.ResourceArgs {
         this.availabilityZones = $.availabilityZones;
         this.controllerClusterId = $.controllerClusterId;
         this.drainingTimeout = $.drainingTimeout;
+        this.dynamicVolumeSize = $.dynamicVolumeSize;
         this.enableNodePublicIp = $.enableNodePublicIp;
         this.encryptionAtHost = $.encryptionAtHost;
         this.fallbackToOndemand = $.fallbackToOndemand;
@@ -781,6 +798,27 @@ public final class OceanNpArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder drainingTimeout(Integer drainingTimeout) {
             return drainingTimeout(Output.of(drainingTimeout));
+        }
+
+        /**
+         * @param dynamicVolumeSize Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = &#34;Managed&#34;`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dynamicVolumeSize(@Nullable Output<OceanNpDynamicVolumeSizeArgs> dynamicVolumeSize) {
+            $.dynamicVolumeSize = dynamicVolumeSize;
+            return this;
+        }
+
+        /**
+         * @param dynamicVolumeSize Set OS disk size dynamically based on VM vCPU count using `baseSize + vCPU * sizePerResourceUnit`. Requires `osDiskType = &#34;Managed&#34;`; use instead of `osDiskSizeGb`. The resolved OS disk size cannot exceed 2048 GB.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dynamicVolumeSize(OceanNpDynamicVolumeSizeArgs dynamicVolumeSize) {
+            return dynamicVolumeSize(Output.of(dynamicVolumeSize));
         }
 
         /**
